@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import "./App.css";
 import InputFeild from "./components/InputFeild";
 import { Todo } from "./model";
-import TodoList from './components/TodoList';
+import { TodoList } from './components/TodoList';
+// import TodoList from './components/TodoList';
 
 const App: React.FC = ()=> {
 
@@ -24,7 +25,7 @@ console.log(todos);
     <div className="App">
      <span className="heading">Todo App</span>
      <InputFeild todo={todo} setTodo={setTodo} handleAdd={handleAdd}/>
-      <TodoList/>
+      <TodoList todos={todos} setTodos={setTodos}/>
     </div>
   );
 }
