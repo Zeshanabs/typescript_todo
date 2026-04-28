@@ -1,7 +1,7 @@
 import React from "react";
 import { Todo } from "../model";
-import {AiFillDelete, AiFillEdit} from "react-icons/ai";
-import {MdDone} from "react-icons/md";
+import { AiFillDelete, AiFillEdit } from "react-icons/ai";
+import { MdDone } from "react-icons/md";
 import "./styles.css";
 
 type Props = {
@@ -11,17 +11,52 @@ type Props = {
 };
 
 export const SingleTodo = ({ todo, todos, setTodos }: Props) => {
-    return <form className="todos__single">
-        <span className="todos__single--text">{todo.todo}</span>
+
+    const [edit, setEdit] = React.useState<boolean>(false);
+    const [editTodo, setEditTodo] = React.useState<string>(todo.todo);
+    const handleDone = (id: number) => {
+        setTodos(todos.map((todo) => todo.id === id ? { ...todo, isDone: !todo.isDone } : todo));
+
+    }
+
+    const handleDelete = (id: number) => {
+        setTodos(todos.filter((todo) => todo.id !== id));
+    }   
+
+    const handlEdit = (e: React.FormEvent, id: number) => {
+        e.preventDefault();
+        setTodos(todos.map((todo) => todo.id === id ? { ...todo, todo: editTodo } : todo));
+        setEdit(false);
+    }
+
+
+
+    return <form className="todos__single" onSubmit={(e)=>handlEdit(e,todo.id)}>
+        {
+            edit ? (
+                <input value={editTodo} onChange={(e) => setEditTodo(e.target.value)} className="todos__single--text"/>
+            ) : (
+                todo.isDone ? (
+                <s className="todos__single--text">{todo.todo}</s>
+            ) : (
+                <span className="todos__single--text">{todo.todo}</span>)
+            )   
+
+        }
+
         <div>
-            <span className="icon"> 
-                <AiFillEdit/>
+            <span className="icon" onClick={() => {
+              if(!edit && !todo.isDone) {
+                setEdit(!edit);
+              }
+            }}>
+                <AiFillEdit />
             </span>
-            <span className="icon">
-                <AiFillDelete/>
+            <span className="icon"  onClick={() => handleDelete(todo.id)}>
+                <AiFillDelete />
             </span>
-            <span className="icon">
-                <MdDone/>
+            <span className="icon" onClick={() => handleDone(todo.id)}>
+                <MdDone />
             </span>
         </div>
 
